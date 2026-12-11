@@ -1,0 +1,65 @@
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: calc(100% - 4px); opacity: 0; }
+}
+.animate-scan { animation: scan 1.8s linear infinite; }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.22); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar { transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+.eq-paused .eq-bar { animation-play-state: paused; transform: scaleY(0.25); }
+.eq-1 { animation-delay: 0.00s; }
+.eq-2 { animation-delay: 0.16s; }
+.eq-3 { animation-delay: 0.32s; }
+.eq-4 { animation-delay: 0.10s; }
+.eq-5 { animation-delay: 0.26s; }
+.eq-6 { animation-delay: 0.42s; }
+.eq-7 { animation-delay: 0.18s; }
+.eq-8 { animation-delay: 0.36s; }
+
+.diagram-zone {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+.diagram-zone.active {
+  background-color: rgba(6, 182, 212, 0.25);
+  border-color: #06b6d4;
+  border-style: solid;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4) inset;
+  color: #ecfeff;
+}
+.wheel-btn {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.wheel-btn.active {
+  background-color: #06b6d4;
+  border-color: #a5f3fc;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.8);
+}
+
+@media (max-width: 440px) {
+  body { padding: 0; }
+  .phone-shell {
+    max-width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border-width: 0;
+  }
+  .phone-notch, .phone-home { display: none; }
+}

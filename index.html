@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoSense AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0b0f19',
+            app: '#0f172a',
+            cyan: { 400: '#22d3ee', 500: '#06b6d4' },
+            amber: { 400: '#fbbf24', 500: '#f59e0b' },
+            rose: { 400: '#fb7185', 500: '#f43f5e' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark flex items-center justify-center min-h-screen text-slate-200 antialiased p-4 selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <div class="phone-shell w-full max-w-[400px] h-[850px] bg-black rounded-[3rem] border-[10px] border-slate-800 shadow-[0_25px_70px_rgba(0,0,0,0.75)] relative overflow-hidden flex flex-col">
+    <!-- Hardware Notch -->
+    <div class="phone-notch absolute top-0 inset-x-0 h-7 bg-black rounded-b-3xl w-40 mx-auto z-40 flex items-center justify-center gap-2 pointer-events-none">
+      <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+      <div class="w-10 h-1.5 rounded-full bg-slate-800"></div>
+    </div>
+
+    <!-- App Surface -->
+    <div class="flex-1 flex flex-col bg-app overflow-hidden relative pt-8">
+      <!-- Persistent Top Bar -->
+      <header id="top-bar" class="shrink-0 px-5 pt-2 pb-3 border-b border-slate-800/90 bg-app/95 backdrop-blur flex items-center justify-between gap-2 z-30"></header>
+
+      <!-- Scrollable Screen Content -->
+      <main id="screen-root" class="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide px-5 pt-4 pb-8 relative"></main>
+
+      <!-- Toast -->
+      <div id="toast-box" class="hidden absolute bottom-8 left-4 right-4 z-40 bg-slate-900/95 border border-cyan-500/40 text-slate-100 text-xs px-3.5 py-2.5 rounded-xl shadow-xl backdrop-blur"></div>
+
+      <!-- Analysis Overlay -->
+      <div id="scan-overlay" class="hidden absolute inset-0 bg-app/98 z-50 flex-col items-center justify-center px-6 text-center"></div>
+
+      <!-- Compact In-App Modal -->
+      <div id="modal-root" class="hidden absolute inset-0 bg-black/75 backdrop-blur-sm z-50 items-end justify-center p-3"></div>
+    </div>
+
+    <!-- Home Indicator -->
+    <div class="phone-home h-6 bg-app shrink-0 flex justify-center items-center pb-1.5 pointer-events-none">
+      <div class="w-1/3 h-1 bg-slate-700 rounded-full"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
