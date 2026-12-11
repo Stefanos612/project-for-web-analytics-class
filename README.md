@@ -35,4 +35,4 @@ Following the diagnostic phase, the application generates a context-aware action
 ## How to Run
 
 No installation, npm, or build tools are required to view the mockup. 
-Simply clone the repository and open the `index.html` file in any modern web browser to interact with the application.
+Simply clone the repository and open `mockup V2/index.html` in any modern web browser to interact with the application.
